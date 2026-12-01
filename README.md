@@ -10,7 +10,7 @@ The Manage Your Education and Skills Funding (MYESF) View Your Funding (VYF) Ema
 
 ## About this project
 
-This project is a .Net 8 Isolated Worker Azure Function project utilizing an Azure Function App for deployment.
+This project is a .Net 10 Isolated Worker Azure Function project utilizing an Azure Function App for deployment.
 
 **Note:** The project is currently being updated to be containerised via Docker where the deployment method and target will change, this document will be updated when these changes have been finalised.
 
@@ -49,8 +49,8 @@ In order to run the application locally a valid `local.settings.json` file will 
     "Logging:LogLevel:Default": "Information",
     "PdsApplicationInsights:Environment": "",
     "PdsApplicationInsights:InstrumentationKey": "",
-    "ServiceBusClientConfiguration:QueueName": "",
-    "ServiceBusClientConfiguration:ServiceBusConnection": "",
+    "NotificationServiceBusOptions:ServiceBusQueueName": "",
+    "NotificationServiceBusOptions:ConnectionString": "",
     "ServiceConfiguration:EmailPublishedBatchSize": "50",
     "ServiceConfiguration:EmailRunMode": "Test",
     "ServiceConfiguration:EmailTemplates:ChildNewFunding": "",
@@ -156,10 +156,10 @@ In order to run the application locally a valid `local.settings.json` file will 
 - **`PdsApplicationInsights:InstrumentationKey`**  
   The key for Application Insights resource for logging purposes.
 
-- **`ServiceBusClientConfiguration:QueueName`**  
+- **`NotificationServiceBusOptions:ServiceBusQueueName`**  
   The name of the service bus queue to send the email notification message to.
   
-- **`ServiceBusClientConfiguration:ServiceBusConnection`**  
+- **`NotificationServiceBusOptions:ConnectionString`**  
   The connection string of the Service Bus resource.
 
 - **`ServiceConfiguration:EmailPublishedBatchSize`**  
